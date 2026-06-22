@@ -1,0 +1,11 @@
+{
+    "altitud": 30.0,
+    "angulo": -13.48515698175398,
+    "bateria": 87.00000000000259,
+    "estado": "COMPLETADO",
+    "velocidad": 2.0,
+    "volando": false,
+    "waypoint_actual": 9,
+    "x": 448.3237195276057,
+    "y": 166.77647083803012
+}

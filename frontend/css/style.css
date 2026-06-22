@@ -1,0 +1,428 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body {
+  font-family: 'Inter', sans-serif;
+
+  /* fondo cálido oscuro */
+  background: #12110e;
+
+  color: #f2e9d8;
+
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app {
+  display: grid;
+  grid-template-columns: 300px 1fr 320px;
+  grid-template-rows: 70px 1fr 220px;
+  gap: 16px;
+  height: 100vh;
+  padding: 16px;
+}
+
+/* =========================
+   PANELES
+========================= */
+
+.panel {
+  background: #1a1612;
+
+  border: 1px solid rgba(255, 176, 32, 0.15);
+
+  border-radius: 20px;
+
+  padding: 20px;
+
+  box-shadow:
+    0 0 20px rgba(0,0,0,0.35),
+    inset 0 0 1px rgba(255, 176, 32, 0.05);
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+  grid-column: 1 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffb020;
+}
+
+/* =========================
+   ESTADO
+========================= */
+
+.estado {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* conectado = ámbar activo */
+.conectado {
+  background: rgba(255, 176, 32, 0.12);
+  border: 1px solid rgba(255, 176, 32, 0.35);
+  color: #ffcc66;
+}
+
+/* desconectado = rojo cálido */
+.desconectado {
+  background: rgba(255, 80, 60, 0.12);
+  border: 1px solid rgba(255, 80, 60, 0.25);
+  color: #ff7a66;
+}
+
+/* =========================
+   PANEL IZQUIERDO
+========================= */
+
+.panel-izquierdo {
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo-panel {
+  color: #ffcc66;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.nombre-mision {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.info-mision p {
+  color: #c7b79c;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.botones {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* primario ámbar */
+.primario {
+  background: linear-gradient(135deg, #ffb020, #ff7a00);
+  color: #1a1206;
+}
+
+/* secundario oscuro cálido */
+.secundario {
+  background: linear-gradient(135deg, #2a2118, #1a1612);
+  color: #f2e9d8;
+}
+
+/* peligro (se mantiene rojo pero cálido) */
+.peligro {
+  background: linear-gradient(135deg, #d22d2d, #8f1212);
+  color: white;
+}
+
+/* =========================
+   PANEL MAPA
+========================= */
+
+.panel-mapa {
+  position: relative;
+  overflow: hidden;
+
+  /* grid cálido */
+  background:
+    linear-gradient(rgba(255, 176, 32, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 176, 32, 0.06) 1px, transparent 1px),
+    #15110e;
+
+  background-size: 40px 40px;
+}
+
+.panel-mapa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(circle at center,
+      rgba(255, 176, 32, 0.10),
+      transparent 70%);
+}
+
+/* =========================
+   DRON
+========================= */
+
+.dron {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+
+  background: #ffcc66;
+
+  border-radius: 50%;
+
+  top: 220px;
+  left: 160px;
+
+  z-index: 10;
+
+  box-shadow: 0 0 20px rgba(255, 176, 32, 0.6);
+
+  animation: pulso 2s infinite;
+}
+
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 5px rgba(255,176,32,0.3);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(255,176,32,0.9);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255,176,32,0.3);
+  }
+}
+
+/* =========================
+   WAYPOINTS
+========================= */
+
+.marcador-waypoint {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+
+  background: #ffb020;
+
+  border-radius: 50%;
+
+  border: 3px solid rgba(0,0,0,0.2);
+
+  z-index: 5;
+}
+
+/* =========================
+   LÍNEAS
+========================= */
+
+.linea {
+  position: absolute;
+  height: 3px;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #ffb020,
+    #ff7a00
+  );
+
+  transform-origin: left center;
+  z-index: 4;
+}
+
+/* =========================
+   TELEMETRÍA
+========================= */
+
+.telemetria {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.tarjetas-telemetria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tarjeta-telemetria {
+  background: #1f1a14;
+
+  border: 1px solid rgba(255, 176, 32, 0.15);
+
+  border-radius: 16px;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.tarjeta-telemetria span {
+  color: #c7b79c;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   BATERÍA
+========================= */
+
+.bateria-visual {
+  width: 50px;
+  height: 18px;
+
+  border: 2px solid #ffb020;
+
+  border-radius: 4px;
+  padding: 2px;
+  position: relative;
+}
+
+.bateria-visual::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 4px;
+
+  width: 4px;
+  height: 8px;
+
+  background: #ffb020;
+  border-radius: 2px;
+}
+
+.nivel-bateria {
+  width: 100%;
+  height: 100%;
+  background: #ffb020;
+  border-radius: 2px;
+}
+
+/* =========================
+   SEÑAL (sin verde)
+========================= */
+
+.barras-senal {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+
+.barra {
+  width: 6px;
+  background: #3a2e22;
+  border-radius: 4px;
+}
+
+.barra.activa {
+  background: #ffb020;
+}
+
+/* =========================
+   ÁNGULO
+========================= */
+
+.indicador-angulo {
+  font-size: 2rem;
+  color: #ffb020;
+}
+
+/* =========================
+   LISTA
+========================= */
+
+.item-telemetria span {
+  color: #c7b79c;
+}
+
+.item-telemetria strong {
+  font-size: 1.05rem;
+}
+
+.verde {
+  color: #ffcc66;
+}
+
+.azul {
+  color: #ffb020;
+}
+
+/* =========================
+   LOGS
+========================= */
+
+.log {
+  margin-bottom: 12px;
+  color: #d6c7ae;
+  font-size: 0.95rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1300px) {
+  .app {
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 70px 1fr auto auto;
+  }
+
+  .topbar {
+    grid-column: 1 / 3;
+  }
+
+  .telemetria {
+    grid-column: 1 / 3;
+  }
+
+  .inferior {
+    grid-column: 1 / 3;
+  }
+}

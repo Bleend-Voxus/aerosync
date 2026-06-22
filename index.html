@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <!-- =========================
+       META
+  ========================= -->
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <!-- =========================
+       TÍTULO
+  ========================= -->
+
+  <title>
+    AeroSync
+  </title>
+
+  <!-- =========================
+       CSS
+  ========================= -->
+
+  <link
+    rel="stylesheet"
+    href="css/style.css"
+  >
+
+</head>
+
+<body>
+
+  <!-- =========================
+       APLICACIÓN
+  ========================= -->
+
+  <div class="app">
+
+    <!-- =========================
+         BARRA SUPERIOR
+    ========================= -->
+
+    <header class="topbar panel">
+
+      <!-- LOGO -->
+
+      <div class="logo">
+        🚁 AeroSync
+      </div>
+
+      <!-- ESTADO DE CONEXIÓN -->
+
+      <div
+        class="estado desconectado"
+        id="estado-conexion"
+      >
+        ● DESCONECTADO
+      </div>
+
+    </header>
+
+    <!-- =========================
+         PANEL IZQUIERDO
+    ========================= -->
+
+    <aside class="panel panel-izquierdo">
+
+      <!-- INFORMACIÓN DE MISIÓN -->
+
+      <div>
+
+        <div class="titulo-panel">
+          MISIÓN
+        </div>
+
+        <h1 class="nombre-mision">
+          Misión de Reconocimiento 01
+        </h1>
+
+        <div class="info-mision">
+
+          <p>
+            Haz clic en el mapa para crear waypoints.
+          </p>
+
+          <p>
+            Conecta FastAPI y presiona INICIAR MISIÓN.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- =========================
+           BOTONES
+      ========================= -->
+
+      <div class="botones">
+
+        <!-- CONECTAR -->
+
+        <button
+          class="secundario"
+          id="boton-conectar"
+        >
+          CONECTAR API
+        </button>
+
+        <!-- INICIAR -->
+
+        <button
+          class="primario"
+          id="boton-iniciar"
+        >
+          INICIAR MISIÓN
+        </button>
+
+        <!-- DETENER -->
+
+        <button
+          class="peligro"
+          id="boton-detener"
+        >
+          DETENER MISIÓN
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- =========================
+         PANEL DEL MAPA
+    ========================= -->
+
+    <main
+      class="panel panel-mapa"
+      id="mapa"
+    >
+
+      <!-- DRON -->
+
+      <div
+        class="dron"
+        id="dron"
+      ></div>
+
+    </main>
+
+    <!-- =========================
+         PANEL DE TELEMETRÍA
+    ========================= -->
+
+    <section class="panel telemetria">
+
+      <!-- TÍTULO -->
+
+      <div class="titulo-panel">
+        TELEMETRÍA
+      </div>
+
+      <!-- =========================
+           TARJETAS VISUALES
+      ========================= -->
+
+      <div class="tarjetas-telemetria">
+
+        <!-- =========================
+             TARJETA BATERÍA
+        ========================= -->
+
+        <div class="tarjeta-telemetria">
+
+          <span>
+            BATERÍA
+          </span>
+
+          <!-- VISUAL DE BATERÍA -->
+
+          <div class="bateria-visual">
+
+            <div
+              class="nivel-bateria"
+              id="nivel-bateria"
+            ></div>
+
+          </div>
+
+          <!-- VALOR -->
+
+          <strong id="bateria">
+            100%
+          </strong>
+
+        </div>
+
+        <!-- =========================
+             TARJETA SEÑAL
+        ========================= -->
+
+        <div class="tarjeta-telemetria">
+
+          <span>
+            SEÑAL
+          </span>
+
+          <!-- BARRAS -->
+
+          <div class="barras-senal">
+
+            <div class="barra activa"></div>
+            <div class="barra activa"></div>
+            <div class="barra activa"></div>
+            <div class="barra"></div>
+
+          </div>
+
+          <!-- VALOR -->
+
+          <strong id="senal">
+            FUERTE
+          </strong>
+
+        </div>
+
+        <!-- =========================
+             TARJETA ÁNGULO
+        ========================= -->
+
+        <div class="tarjeta-telemetria">
+
+          <span>
+            ÁNGULO
+          </span>
+
+          <!-- INDICADOR -->
+
+          <div
+            class="indicador-angulo"
+            id="indicador-angulo"
+          >
+            ↗
+          </div>
+
+          <!-- VALOR -->
+
+          <strong id="angulo">
+            12°
+          </strong>
+
+        </div>
+
+      </div>
+
+      <!-- =========================
+           TELEMETRÍA TÉCNICA
+      ========================= -->
+
+      <div class="lista-telemetria">
+
+        <!-- ESTADO -->
+
+        <div class="item-telemetria">
+
+          <span>
+            ESTADO
+          </span>
+
+          <strong
+            class="verde"
+            id="estado"
+          >
+            IDLE
+          </strong>
+
+        </div>
+
+        <!-- ALTITUD -->
+
+        <div class="item-telemetria">
+
+          <span>
+            ALTITUD
+          </span>
+
+          <strong id="altitud">
+            32m
+          </strong>
+
+        </div>
+
+        <!-- LATITUD -->
+
+        <div class="item-telemetria">
+
+          <span>
+            LATITUD
+          </span>
+
+          <strong id="latitud">
+            4.6097
+          </strong>
+
+        </div>
+
+        <!-- LONGITUD -->
+
+        <div class="item-telemetria">
+
+          <span>
+            LONGITUD
+          </span>
+
+          <strong id="longitud">
+            -74.0817
+          </strong>
+
+        </div>
+
+        <!-- DISTANCIA -->
+
+        <div class="item-telemetria">
+
+          <span>
+            DISTANCIA
+          </span>
+
+          <strong id="distancia">
+            0m
+          </strong>
+
+        </div>
+
+        <!-- WAYPOINT -->
+
+        <div class="item-telemetria">
+
+          <span>
+            WAYPOINT
+          </span>
+
+          <strong id="contador-waypoints">
+            0 / 0
+          </strong>
+
+        </div>
+
+        <!-- VELOCIDAD -->
+
+        <div class="item-telemetria">
+
+          <span>
+            VELOCIDAD
+          </span>
+
+          <strong
+            class="azul"
+            id="velocidad"
+          >
+            0 m/s
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================
+         SECCIÓN INFERIOR
+    ========================= -->
+
+    <section class="inferior">
+
+      <!-- =========================
+           PANEL DE LOGS
+      ========================= -->
+
+      <div class="panel logs">
+
+        <div class="titulo-panel">
+          LOGS
+        </div>
+
+        <!-- CONTENEDOR -->
+
+        <div id="contenedor-logs"></div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
