@@ -30,6 +30,7 @@ Este proyecto está compuesto por varios componentes:
 
 ## 📂 Estructura del proyecto
 
+```
 aerosync/
 │
 ├── backend/
@@ -60,7 +61,7 @@ aerosync/
 ├── aerosync.sql
 ├── index.html
 └── .gitignore
-
+```
 
 ---
 
@@ -101,7 +102,7 @@ http://localhost/web-panel/PHP/
 ✔ Versión inicial funcional
 ✔ Estructura modular
 ✔ Integración multi-lenguaje
-
+```
 ## 👨‍💻 Autor
 
 Javier Quevedo
